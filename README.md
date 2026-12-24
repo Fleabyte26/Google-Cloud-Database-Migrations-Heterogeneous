@@ -1,10 +1,10 @@
 # Google Cloud Database Migrations: Heterogeneous
 
-Answers for the four module quizzes of this course, and a tutorial for its lab.
+Answers for the module quizzes of this course, and a tutorial for its lab.
 
 ## Read first
 
-1. All four quiz keys work. The answers below scored 100% on the first attempt in every quiz (Dec 24, 2026).
+1. The quiz keys work. The answers below scored 100% on the first attempt in every quiz (Dec 24, 2026).
 2. Judge each question by the color of its feedback box, not by the words in it. Blue means it was counted as correct. Red means it was counted as wrong.
 3. Questions 3 and 7 of the Module 1 Quiz say "Select two". Pick both listed options.
 4. Google may change a quiz. If a result is different, use the method under "If your result is different".
@@ -115,6 +115,31 @@ Scored 100% on Dec 24, 2026.
    Only trailing spaces differ, so trim both sides before comparing.
 10. Third option: "Because heterogeneous migrations guarantee in-flight data transformations and type casting, creating a high volume of expected dialect differences that must be systematically distinguished from true corruption."
     Many expected differences appear, so a method is needed to find the real errors among them.
+
+## Module 5 Quiz
+
+Scored 100% on Dec 24, 2026.
+
+1. Second option: "Because native replication tools cannot stream data backward from the open-source target into the proprietary legacy source format, stranding new transactions."
+   Replication runs one way. Data written to the new database cannot flow back to the old one by itself.
+2. Third option: "Application-level dual-writing"
+   The application writes every change to both databases at the same time.
+3. First option: "A custom reverse-ETL pipeline for data reconciliation."
+   It carries new data from the target back to the old system.
+4. Third option: "All transactions written to AlloyDB during the two-hour window are stranded and permanently lost upon rollback."
+   With no way back, a rollback loses everything written after cutover.
+5. Third option: "Stop application then sync (ensure replication lag is zero) then promote target."
+   Stop the writes, wait until the target has every change, then promote.
+6. Second option: "Query insights"
+   It shows query plans and load in charts.
+7. Third option: "Evaluate the automated, AI-driven recommendations provided by the AlloyDB index advisor based on their actual production workload."
+   The index advisor studies the real workload and suggests indexes.
+8. First option: "Rigorous performance baselines (e.g., query latency, CPU utilization) on the legacy source system."
+   Without numbers from before, there is nothing to compare with after.
+9. Third option: "The columnar engine."
+   It speeds up analytical queries without manual indexes.
+10. Second option: "Because adding an index optimizes the schema at the database layer without requiring risky, time-consuming code changes in the application layer."
+    An index is a small change in the database. Rewriting application code is slower and riskier.
 
 ## Lab
 

@@ -66,6 +66,31 @@ Scored 100% on Dec 24, 2026.
 10. First option: "Refactor the dynamic SQL generation logic in the application to reference the newly standardized public schema in PostgreSQL."
     The dbo schema is a SQL Server name. The application must use the new schema name.
 
+## Module 3 Quiz
+
+Scored 100% on Dec 24, 2026.
+
+1. Second option: "Implement a DMS mapping rule to explicitly cast the legacy VARCHAR values to the target ENUM type."
+   The type change is done by a mapping rule while the data moves.
+2. Fourth option: "Architect a systemic DMS mapping rule to forcefully convert all schema, table, and column names to lowercase during the migration."
+   PostgreSQL names are lowercase by default, so one rule converts them all.
+3. First option: "Define a type casting rule within the DMS transformation pipeline to map numeric 0/1 to false/true."
+   A casting rule turns the numbers into real BOOLEAN values.
+4. Second option: "It can explicitly define character set translation logic, ensuring special characters are properly encoded to UTF-8 in-flight."
+   The rule converts the old character set to UTF-8 as the data moves.
+5. Third option: "To safely cast the naive legacy timestamps and explicitly append the required UTC offset during the replication flight."
+   TIMESTAMPTZ needs a time zone, so the rule adds the offset.
+6. First option: "Define schema-level renaming rules that map all legacy FIN_* namespaces directly into the target financials schema."
+   Renaming rules at schema level merge many schemas into one.
+7. Third option: "Architect a dropColumn mapping rule to explicitly filter out the deprecated columns mid-flight."
+   A dropColumn rule leaves unused columns behind.
+8. First option: "Construct a MappingRuleFilter to explicitly include tables matching the active_ prefix."
+   A filter chooses which tables a rule applies to.
+9. Second option: "Architect a singleEntityRename mapping rule to deterministically map the legacy name to the new target name."
+   A singleEntityRename rule renames one object.
+10. Third option: "The ruleOrder parameter, which strictly enforces the sequential execution of transformation logic."
+    Rules run in the order set by ruleOrder, so they do not conflict.
+
 ## More module quizzes
 
 Coming.

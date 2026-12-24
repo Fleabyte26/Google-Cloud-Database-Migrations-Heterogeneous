@@ -1,10 +1,10 @@
 # Google Cloud Database Migrations: Heterogeneous
 
-Answers for the module quizzes of this course, and a tutorial for its lab.
+Answers for the four module quizzes of this course, and a tutorial for its lab.
 
 ## Read first
 
-1. The quiz keys work. The answers below scored 100% on the first attempt (Dec 24, 2026).
+1. All four quiz keys work. The answers below scored 100% on the first attempt in every quiz (Dec 24, 2026).
 2. Judge each question by the color of its feedback box, not by the words in it. Blue means it was counted as correct. Red means it was counted as wrong.
 3. Questions 3 and 7 of the Module 1 Quiz say "Select two". Pick both listed options.
 4. Google may change a quiz. If a result is different, use the method under "If your result is different".
@@ -91,9 +91,30 @@ Scored 100% on Dec 24, 2026.
 10. Third option: "The ruleOrder parameter, which strictly enforces the sequential execution of transformation logic."
     Rules run in the order set by ruleOrder, so they do not conflict.
 
-## More module quizzes
+## Module 4 Quiz
 
-Coming.
+Scored 100% on Dec 24, 2026.
+
+1. Second option: "Replication delay (lag)."
+   It measures the time between a commit on the source and the insert on the target.
+2. Third option: "It is transformation-induced latency; the computational overhead of the complex mapping rule is bottlenecking the pipeline mid-flight."
+   The delay began with the new rule, so the rule is the cause.
+3. First option: "Analyzing 'bytes processed' alongside 'replication delay'."
+   If bytes keep moving, the job is working on a large table. If bytes stop, the job is stalled.
+4. Third option: "Analyze the resource utilization (CPU and IOPS) metrics on the source database server itself."
+   A bottleneck at extraction shows as load on the source server.
+5. First option: "Heterogeneous migrations require in-flight data type casting and structural transformations, introducing expected computational latency."
+   Converting data between engines takes processing time. A same-engine migration copies it as it is.
+6. Third option: "Categorize it as a "false positive" caused by expected dialect differences, and define a custom DVT mapping configuration to treat the values as equivalent."
+   0 and 1 in Oracle mean the same as false and true in PostgreSQL.
+7. First option: "Distinguish this as an expected dialect difference due to floating-point precision tolerances across engines, and apply a numerical tolerance threshold in DVT."
+   A difference at the 14th decimal place comes from how each engine stores floating-point numbers.
+8. Third option: "As genuine data corruption or a pipeline failure, requiring immediate investigation into the CDC stream or mapping rule filters."
+   Missing rows are real data loss, not a dialect difference.
+9. Second option: "Classify it as an expected dialect difference caused by stricter VARCHAR handling on the target engine, and configure DVT to trim strings before comparison."
+   Only trailing spaces differ, so trim both sides before comparing.
+10. Third option: "Because heterogeneous migrations guarantee in-flight data transformations and type casting, creating a high volume of expected dialect differences that must be systematically distinguished from true corruption."
+    Many expected differences appear, so a method is needed to find the real errors among them.
 
 ## Lab
 

@@ -145,5 +145,5 @@ Scored 100% on Dec 24, 2026.
 
 GSP1341, Migrate from Cloud SQL for SQL Server to AlloyDB for PostgreSQL using Database Migration Service.
 
-- [GSP1341.md](GSP1341.md): scripted version, Cloud Shell blocks in place of the wizard.
+- [GSP1341.md](GSP1341.md): scripted version, Cloud Shell blocks in place of the wizard (ran 100/100 on Dec 24, 2026).
 - [GSP1341-console.md](GSP1341-console.md): all-Console version (ran 100/100 on Nov 21, 2026).
